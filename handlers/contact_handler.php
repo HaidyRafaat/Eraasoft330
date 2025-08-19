@@ -1,22 +1,29 @@
 <?php
 session_start();
-require_once "../core/function.php"; // الفانكشن موجودة هنا
+include "../core/function.php";
+include "../core/validation.php";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $message = trim($_POST['message'] ?? '');
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $message = trim($_POST['message']);
 
-    if ($name && $email && $message) {
-        saveContactMessage($name, $email, $message);
-        $_SESSION['success'] = "✅ تم إرسال رسالتك بنجاح";
-    } else {
-        $_SESSION['error'] = "⚠️ من فضلك املأ كل الحقول";
+
+    $errors = validateContact($name, $email, $message);
+
+    if (!empty($errors)) {
+        setMessages("danger", implode("<br>", $errors));
+        header("Location: ../contact.php");
+        exit;
     }
 
-  
-   header("Location: /contact.php"); 
-    exit;
+    if (saveContact($name, $email, $message)) {
+        setMessages("success", "Your message has been sent successfully!");
+        header("Location: ../contact.php");
+        exit;
+    } else {
+        setMessages("danger", "Failed to send your message. Try again later.");
+        header("Location: ../contact.php");
+        exit;
+    }
 }
-
-

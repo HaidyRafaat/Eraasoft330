@@ -10,6 +10,7 @@ function validateEmail($email)
     return filter_var($email, FILTER_VALIDATE_EMAIL) ? null : "Invalid Email";
 }
 
+
 function validatePassword($password)
 {
     if (strlen($password) < 6) {
@@ -73,6 +74,18 @@ function validateLogin($email, $password){
 
     return $errors;
 }
+//------------------------------------
+//contact
+
+function validateContact($name, $email, $message){
+    $errors = [];
+    if ($error = validateRequired($name, "Name")) $errors[] = $error;
+    if ($error = validateRequired($email, "Email")) $errors[] = $error;
+    if ($error = validateRequired($message, "Message")) $errors[] = $error;
+    if (!empty($email) && $error = validateEmail($email)) $errors[] = $error;
+    return $errors;
+}
+
 ?>
 
 

@@ -3,5 +3,20 @@
         "name": "Amira",
         "email": "amiraalmohamdy123@gmail.com",
         "password": "$2y$10$AQa65WAlEVgPuTE2kSkI7OoS29v1vccdo.T2fADJY9TKle30YV8fW"
+    },
+    {
+        "name": "haidy",
+        "email": "haidy123@gmail.com",
+        "password": "$2y$10$BZ74zk.pnY.wX4d3.NTN8Op0wiW.QXSkM16cGIlgabiAkl46T38mi"
+    },
+    {
+        "name": "nehal",
+        "email": "nehal@gmail.com",
+        "password": "$2y$10$jtUAHjc3EG.8iMCAU1wpA.UKurjJU2YyeGHWXEX5BV64ByVT08b1u"
+    },
+    {
+        "name": "haidy",
+        "email": "haidy123@gmail.com",
+        "password": "$2y$10$KbPus7t.2ARbvEsn3hzhaeTM.b08CNcIJPXxP79xWHOTuOakvhSQ."
     }
 ]

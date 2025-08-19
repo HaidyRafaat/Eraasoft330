@@ -1,8 +1,9 @@
 <?php
 //var_dump($_POST);
+session_start();
 include "../core/validation.php";
 include "../core/function.php";
-session_start();
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST['name'];
@@ -11,7 +12,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $confirm_password = trim($_POST['confirm_password']);
 
     $errors = validateRegister($name, $email, $password, $confirm_password);
-
     if (!empty($errors)) {
         setMessages("danger", implode("<br>", $errors));
         header("Location: ../register.php");
@@ -34,3 +34,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
+

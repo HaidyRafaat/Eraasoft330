@@ -1,5 +1,6 @@
-<?php require_once('inc/header.php'); ?>
-
+<?php session_start();
+ require_once('inc/header.php');
+  ?>
 <!-- Header-->
 <header class="bg-dark py-5">
     <div class="container px-4 px-lg-5 my-5">
@@ -14,7 +15,7 @@
     <div class="container px-4 px-lg-5 mt-5">
         <div class="row">
             <div class="col-8 mx-auto">
-                 <?php include "../project/core/function.php"?>
+                 <?php include "core/function.php"?>
 <?php showMessages()?>
                <form action="handlers/register_handler.php" method="post">
     <div class="mb-3">

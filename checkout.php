@@ -1,5 +1,6 @@
 <?php require_once('inc/header.php'); ?>
-
+<?php include "core/function.php"; ?>
+<?php showMessages(); ?>
 <!-- Header-->
 <header class="bg-dark py-5">
     <div class="container px-4 px-lg-5 my-5">
@@ -38,33 +39,32 @@
                 </div>
             </div>
             <div class="col-8">
-                <form action="" class="form border my-2 p-3">
-                    <div class="mb-3">
-                        <div class="mb-3">
-                            <label for="">Name</label>
-                            <input type="text" name="" id="" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label for="">Email</label>
-                            <input type="email" name="" id="" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label for="">Address</label>
-                            <input type="text" name="" id="" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label for="">Phone</label>
-                            <input type="number" name="" id="" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label for="">Notes</label>
-                            <input type="text" name="" id="" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <input type="submit" value="Send" id="" class="btn btn-success">
-                        </div>
-                    </div>
-                </form>
+                <form action="handlers/checkout_handler.php" method="post" class="form border my-2 p-3">
+    <div class="mb-3">
+        <label for="name">Name</label>
+        <input type="text" name="name" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label for="email">Email</label>
+        <input type="email" name="email" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label for="address">Address</label>
+        <input type="text" name="address" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label for="phone">Phone</label>
+        <input type="number" name="phone" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label for="notes">Notes</label>
+        <input type="text" name="notes" class="form-control">
+    </div>
+    <div class="mb-3">
+        <input type="submit" value="Send" class="btn btn-success">
+    </div>
+</form>
+
             </div>
         </div>
     </div>

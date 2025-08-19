@@ -14,6 +14,8 @@
     <div class="container px-4 px-lg-5 mt-5">
         <div class="row">
             <div class="col-8 mx-auto">
+                                 <?php include "core/function.php"?>
+<?php showMessages()?>
                <form action="handlers/contact_handler.php" method="post" class="form border my-2 p-3">
     <div class="mb-3">
         <label for="">Name</label>
@@ -31,9 +33,6 @@
         <input type="submit" value="Send" class="btn btn-success">
     </div>
 </form>
-
-<?php if(!empty($success)) echo "<p class='text-success'>$success</p>"; ?>
-<?php if(!empty($error)) echo "<p class='text-danger'>$error</p>"; ?>
 
 </section>
 <?php require_once('inc/footer.php'); ?>

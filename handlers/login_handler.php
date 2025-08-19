@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     } else {
         setMessages("danger", "Invalid email or password");
-        header("Location: ../register.php");
+        header("Location: ../login.php");
         exit;
     }
 }

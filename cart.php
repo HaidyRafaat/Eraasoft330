@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <?php require_once('inc/header.php'); ?>
 <?php $products =
     [
@@ -21,7 +24,7 @@ $totalPrice = 0; ?> <header class="bg-dark py-5">
     <div class="container px-4 px-lg-5 mt-5">
         <div class="row">
             <div class="col-12"> <?php if (isset($_SESSION['cart']) && !empty($_SESSION['cart'])): ?>
-                 <table class="table table-bordered">
+                    <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -34,20 +37,20 @@ $totalPrice = 0; ?> <header class="bg-dark py-5">
                         </thead>
                         <tbody> <?php $itemNumber = 0; ?>
                             <?php foreach ($_SESSION['cart'] as $productId => $quantity):
-    if (isset($products[$productId])):
-        $product = $products[$productId];
-        $itemTotal = $product['price'] * $quantity;
-        $totalPrice += $itemTotal;
- ?> <tr>
+                                            if (isset($products[$productId])):
+                                                $product = $products[$productId];
+                                                $itemTotal = $product['price'] * $quantity;
+                                                $totalPrice += $itemTotal;
+                            ?> <tr>
                                         <td><?php echo $itemNumber++; ?></td>
                                         <td><?php echo htmlspecialchars($product['name']); ?></td>
                                         <td>$<?php echo number_format($product['price'], 2); ?></td>
                                         <td>
-                                        <form method="post" action="handlers/update_handler.php">
-    <input type="hidden" name="product_id" value="<?php echo $productId; ?>">
-    <input type="number" name="quantity" value="<?php echo $quantity; ?>" >
-    <button type="submit" class="btn btn-sm btn-primary mt-1">Update</button>
-</form>
+                                            <form method="post" action="handlers/update_handler.php">
+                                                <input type="hidden" name="product_id" value="<?php echo $productId; ?>">
+                                                <input type="number" name="quantity" value="<?php echo $quantity; ?>">
+                                                <button type="submit" class="btn btn-sm btn-primary mt-1">Update</button>
+                                            </form>
 
                                         </td>
 
@@ -68,7 +71,8 @@ $totalPrice = 0; ?> <header class="bg-dark py-5">
                                 <td><a href="checkout.php" class="btn btn-primary">Checkout</a></td>
                             </tr>
                         </tbody>
-                    </table> <?php else: ?> <div class="alert alert-info text-center">Your cart is empty.</div> <?php endif; ?> </div>
+                    </table> <?php else: ?> <div class="alert alert-info text-center">Your cart is empty.</div> <?php endif; ?>
+            </div>
         </div>
     </div>
 </section> <?php require_once('inc/footer.php'); ?>

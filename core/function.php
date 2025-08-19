@@ -16,6 +16,7 @@ function showMessages(){
     }
 }
 
+
 $userJsonFile = __DIR__ . "/../data/user.json";
 
 
@@ -76,33 +77,49 @@ function loginInfo($email , $password){
 }
 //------------------------------------------
 //contact
-function saveContactMessage($name, $email, $message) {
-    $file = __DIR__ . "/data/contact.json"; 
 
-    // لو الملف مش موجود أعمله
-    if (!file_exists($file)) {
-        file_put_contents($file, json_encode([]));
-    }
+$contactJsonFile = __DIR__ . "/../data/contact.json";
+if (!file_exists($contactJsonFile)) file_put_contents($contactJsonFile, json_encode([]));
 
-    // نقرأ البيانات القديمة
-    $data = json_decode(file_get_contents($file), true);
+function saveContact($name, $email, $message){
+    global $contactJsonFile;
+    $contacts = json_decode(file_get_contents($contactJsonFile), true);
+    if (!is_array($contacts)) $contacts = [];
+    $contacts[] = [
+        "name"=>$name,
+        "email"=>$email,
+        "message"=>$message,
+        "date"=>date("Y-m-d H:i:s")
+    ];
+    return file_put_contents($contactJsonFile, json_encode($contacts, JSON_PRETTY_PRINT));
+}
+//---------------------------------------------------
+//checkout
+function validateCheckout($name, $email, $address, $phone){
+    $errors = [];
+    if (empty($name)) $errors[] = "Name is required";
+    if (empty($email)) $errors[] = "Email is required";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Invalid email";
+    if (empty($address)) $errors[] = "Address is required";
+    if (empty($phone)) $errors[] = "Phone is required";
+    return $errors;
+}
 
-    if (!$data) {
-        $data = [];
-    }
-
-    // الرسالة الجديدة
-    $newMessage = [
+function saveCheckout($name, $email, $address, $phone, $notes){
+    $dataFile = __DIR__ . "/../data/checkout.json";
+    if (!file_exists($dataFile)) file_put_contents($dataFile, json_encode([]));
+    
+    $checkoutData = json_decode(file_get_contents($dataFile), true);
+    $checkoutData[] = [
         "name" => $name,
         "email" => $email,
-        "message" => $message,
+        "address" => $address,
+        "phone" => $phone,
+        "notes" => $notes,
+        "date" => date("Y-m-d H:i:s")
     ];
-
-    // نضيفها عالقديم
-    $data[] = $newMessage;
-
-    // نخزن تاني
-    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-
-    return true;
+    return file_put_contents($dataFile, json_encode($checkoutData, JSON_PRETTY_PRINT));
 }
+
+?>
+
